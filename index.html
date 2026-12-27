@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Desk display</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<canvas id="screen"></canvas>
+<nav id="bar" hidden>
+  <button id="prev" aria-label="Previous screen">‹</button>
+  <button id="auto"></button>
+  <button id="next" aria-label="Next screen">›</button>
+  <button id="screens">Screens</button>
+  <button id="settings">Settings</button>
+  <button id="full">Full screen</button>
+</nav>
+<dialog id="picker">
+  <header>
+    <p>Tap a name to show it. Tick the ones to include when swiping or rotating.</p>
+    <button id="closePicker">Close</button>
+  </header>
+  <div id="scenes"></div>
+</dialog>
+<dialog id="panel">
+  <form method="dialog">
+    <label>City for weather <input id="city" placeholder="e.g. Pune" autocomplete="off"></label>
+    <p id="cityStatus" role="status"></p>
+    <label>Clock colour
+      <select id="theme">
+        <option value="blue">Chelsea blue</option>
+        <option value="amber">Amber</option>
+        <option value="green">Green</option>
+        <option value="red">Red</option>
+        <option value="white">White</option>
+      </select>
+    </label>
+    <label>24-hour clock <input id="h24" type="checkbox"></label>
+    <label>Brightness <input id="bright" type="range" min="20" max="100"></label>
+    <label>Dim from 11 pm to 7 am <input id="night" type="checkbox"></label>
+    <button id="save">Save</button>
+  </form>
+</dialog>
+<script src="matrix.js?v=4"></script>
+<script src="data.js?v=4"></script>
+<script src="scenes.js?v=4"></script>
+<script src="clocks.js?v=4"></script>
+<script src="art.js?v=4"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>
