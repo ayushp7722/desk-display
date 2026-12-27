@@ -22,8 +22,8 @@ async function findCity(name) {
 
 async function loadWeather() {
   if (settings.lat === null) { weather = null; return; }
-  const { current, daily } = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${settings.lat}&longitude=${settings.lon}&current=temperature_2m,weather_code,is_day&daily=sunrise,sunset&timezone=auto&forecast_days=1`);
-  weather = { temp: Math.round(current.temperature_2m), code: current.weather_code, day: !!current.is_day, sunrise: new Date(daily.sunrise[0]), sunset: new Date(daily.sunset[0]) };
+  const { current, daily } = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${settings.lat}&longitude=${settings.lon}&current=temperature_2m,weather_code,is_day&daily=sunrise,sunset,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`);
+  weather = { temp: Math.round(current.temperature_2m), code: current.weather_code, day: !!current.is_day, sunrise: new Date(daily.sunrise[0]), sunset: new Date(daily.sunset[0]), high: Math.round(daily.temperature_2m_max[0]), low: Math.round(daily.temperature_2m_min[0]) };
 }
 
 function visible(hex) {

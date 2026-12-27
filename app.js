@@ -2,18 +2,26 @@ const SCENES = [
   { name: 'LED clock', group: 'Clocks', draw: drawClock, seconds: 45 },
   { name: 'Football', group: 'Football', draw: drawFootball, seconds: 40 },
   { name: 'Dial', group: 'Clocks', draw: drawDial, seconds: 60, smooth: true },
+  { name: 'Dashboard', group: 'Clocks', draw: drawDashboard, seconds: 60, smooth: true },
   { name: 'City', group: 'Pixel art', draw: drawCity, seconds: 40 },
   { name: 'Flip clock', group: 'Clocks', draw: drawFlip, seconds: 60, smooth: true },
+  { name: 'Classic', group: 'Clocks', draw: drawClassic, seconds: 60, smooth: true },
   { name: 'Aquarium', group: 'Pixel art', draw: drawAquarium, seconds: 45 },
+  { name: 'Moon', group: 'Clocks', draw: drawMoon, seconds: 60, smooth: true },
   { name: 'League table', group: 'Football', draw: drawTable, seconds: 28 },
   { name: 'Float', group: 'Clocks', draw: drawFloat, seconds: 60, smooth: true },
+  { name: 'Rings', group: 'Clocks', draw: drawRings, seconds: 60, smooth: true },
   { name: 'Campfire', group: 'Pixel art', draw: drawCamp, seconds: 45 },
   { name: 'Daylight', group: 'Clocks', draw: drawDaylight, seconds: 60, smooth: true },
+  { name: 'World', group: 'Clocks', draw: drawWorld, seconds: 60, smooth: true },
   { name: 'Sunset drive', group: 'Pixel art', draw: drawDrive, seconds: 45 },
+  { name: 'Sweep', group: 'Clocks', draw: drawSweep, seconds: 60, smooth: true },
   { name: 'Pong clock', group: 'Clocks', draw: drawPong, seconds: 45 },
+  { name: 'Words', group: 'Clocks', draw: drawWords, seconds: 60, smooth: true },
   { name: 'Aurora', group: 'Clocks', draw: drawAurora, seconds: 60, smooth: true },
+  { name: 'Lines', group: 'Clocks', draw: drawLines, seconds: 60, smooth: true },
   { name: 'Sleepy cat', group: 'Pixel art', draw: drawCat, seconds: 45 },
-  { name: 'Life', group: 'Pixel art', draw: drawLife, seconds: 25 },
+  { name: 'Bloom', group: 'Clocks', draw: drawBloom, seconds: 60, smooth: true },
 ];
 const FOOTBALL = SCENES.findIndex(s => s.draw === drawFootball);
 const enabled = i => !settings.off.includes(SCENES[i].name);
@@ -35,7 +43,7 @@ function neighbour(step) {
 function setAuto(on) {
   auto = on;
   localStorage.setItem('deskAuto', on ? 'on' : 'off');
-  $('auto').textContent = on ? 'Auto-rotate: on' : `Staying on ${SCENES[current].name}`;
+  $('auto').textContent = `Auto-rotate: ${on ? 'on' : 'off'}`;
 }
 
 function choose(i) {

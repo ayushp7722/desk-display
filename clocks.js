@@ -53,6 +53,22 @@ function caption(s, x, y, size, style, { align = 'center', weight = 500 } = {}) 
 const longDate = d => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 const withWeather = s => weather ? `${s}   ·   ${weather.temp}°` : s;
 
+function turns(d) {
+  const sec = d.getSeconds() + d.getMilliseconds() / 1000, min = d.getMinutes() + sec / 60;
+  return [(d.getHours() % 12 + min / 60) / 12, min / 60, sec / 60];
+}
+
+function hand(cx, cy, turn, from, to, width, style) {
+  const a = turn * 2 * Math.PI;
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = style;
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  ctx.moveTo(cx + Math.sin(a) * from, cy - Math.cos(a) * from);
+  ctx.lineTo(cx + Math.sin(a) * to, cy - Math.cos(a) * to);
+  ctx.stroke();
+}
+
 function drawDial(now) {
   const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2;
   const edge = (angle, inset) => {
@@ -78,23 +94,13 @@ function drawDial(now) {
   caption(String(now.getDate()), cx + h * 0.52, cy, h * 0.065, '#fff', { weight: 600 });
   if (weather) caption(`${weather.temp}°`, cx - h * 0.46, cy, h * 0.065, '#fff', { weight: 600 });
 
-  const sec = now.getSeconds() + now.getMilliseconds() / 1000;
-  const min = now.getMinutes() + sec / 60;
-  const hand = (turn, from, to, width, style) => {
-    const a = turn * 2 * Math.PI;
-    ctx.strokeStyle = style;
-    ctx.lineWidth = width;
-    ctx.beginPath();
-    ctx.moveTo(cx + Math.sin(a) * from, cy - Math.cos(a) * from);
-    ctx.lineTo(cx + Math.sin(a) * to, cy - Math.cos(a) * to);
-    ctx.stroke();
-  };
-  for (const [turn, len] of [[(now.getHours() % 12 + min / 60) / 12, 0.24], [min / 60, 0.37]]) {
-    hand(turn, 0, h * 0.07, h * 0.012, '#fff');
-    hand(turn, h * 0.07, h * len, h * 0.034, '#fff');
+  const [hour, min, sec] = turns(now);
+  for (const [turn, len] of [[hour, 0.24], [min, 0.37]]) {
+    hand(cx, cy, turn, 0, h * 0.07, h * 0.012, '#fff');
+    hand(cx, cy, turn, h * 0.07, h * len, h * 0.034, '#fff');
   }
   const accent = rgb(themed(0.35));
-  hand(sec / 60, -h * 0.06, h * 0.42, h * 0.008, accent);
+  hand(cx, cy, sec, -h * 0.06, h * 0.42, h * 0.008, accent);
   ctx.fillStyle = accent;
   ctx.beginPath();
   ctx.arc(cx, cy, h * 0.018, 0, 7);

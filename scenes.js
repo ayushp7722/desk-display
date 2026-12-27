@@ -251,33 +251,3 @@ function drawCity(now) {
   }
   text(ox + 4, oy + 2, time(now), WHITE);
 }
-
-let life;
-function seedLife() {
-  return { w: W, h: H, gen: 0, seen: [], age: Uint8Array.from({ length: W * H }, () => Math.random() < 0.28 ? 1 : 0) };
-}
-
-function drawLife(now, t) {
-  if (!life || life.w !== W || life.h !== H) life = seedLife();
-  const step = Math.floor(t / 130);
-  if (step !== life.step) {
-    life.step = step;
-    const next = new Uint8Array(W * H);
-    let alive = 0;
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      let n = 0;
-      for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) {
-        if ((i || j) && life.age[((y + j + H) % H) * W + (x + i + W) % W]) n++;
-      }
-      const a = life.age[y * W + x];
-      if (n === 3 || (a && n === 2)) { next[y * W + x] = Math.min(250, a + 1); alive++; }
-    }
-    life.age = next;
-    life.seen = [...life.seen.slice(-11), alive];
-    if (++life.gen > 900 || (life.seen.length === 12 && new Set(life.seen).size < 3)) life = seedLife();
-  }
-  for (let i = 0; i < life.age.length; i++) {
-    const a = life.age[i];
-    if (a) dot(i % W, i / W, a < 3 ? WHITE : themed(Math.min(1, a / 40)));
-  }
-}
