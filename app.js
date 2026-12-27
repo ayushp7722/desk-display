@@ -114,6 +114,7 @@ $('prev').onclick = () => choose(neighbour(-1));
 $('next').onclick = () => choose(neighbour(1));
 $('auto').onclick = () => { since = Date.now(); setAuto(!auto); };
 $('full').onclick = goFull;
+$('full').hidden = matchMedia('(display-mode: fullscreen)').matches;
 document.addEventListener('fullscreenchange', () => { $('full').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
 
 for (const group of new Set(SCENES.map(s => s.group))) {
