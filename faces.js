@@ -17,97 +17,6 @@ function ring(cx, cy, r, width, fraction, colour, from = 0, span = 1) {
   }
 }
 
-function drawRings(now) {
-  const w = canvas.width, h = canvas.height, cx = w * 0.235, cy = h / 2;
-  const [hour, min, sec] = turns(now);
-  [[sec, [255, 120, 90]], [min, [255, 200, 70]], [hour, [150, 110, 255]]].forEach(([t, c], i) => {
-    ring(cx, cy, h * (0.4 - i * 0.105), h * 0.082, t, c);
-  });
-  vectorTime(time(now), w * 0.715, h * 0.42, Math.min(h * 0.28, w * 0.12), h * 0.032, '#fff');
-  caption(withWeather(longDate(now)), w * 0.715, h * 0.72, h * 0.055, '#a9afbb');
-}
-
-function drawSweep(now) {
-  const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2;
-  const [hour, min] = turns(now);
-  const theme = THEMES[settings.theme];
-  const calm = Math.min(1, 520 / theme[0].reduce((a, b) => a + b));
-  const [bright, deep] = theme.map(c => scale(c, calm));
-  const g = ctx.createConicGradient((min - 0.25) * 2 * Math.PI, cx, cy);
-  g.addColorStop(0, rgb(scale(deep, 0.1)));
-  g.addColorStop(0.45, rgb(scale(deep, 0.5)));
-  g.addColorStop(0.8, rgb(deep));
-  g.addColorStop(1, rgb(bright));
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, w, h);
-  for (let i = 0; i < 12; i++) {
-    const a = i * Math.PI / 6;
-    inkOn('rgba(255,255,255,.9)', cx + Math.sin(a) * h * 0.43, cy - Math.cos(a) * h * 0.43, h * (i % 3 ? 0.007 : 0.013));
-  }
-  hand(cx, cy, hour, 0, h * 0.23, h * 0.03, '#fff');
-  hand(cx, cy, min, 0, h * 0.39, h * 0.016, '#fff');
-  inkOn('#fff', cx, cy, h * 0.026);
-  inkOn(rgb(deep), cx, cy, h * 0.01);
-  caption(DAYS[now.getDay()], w * 0.09, cy, h * 0.075, '#fff', { weight: 600 });
-  caption(String(now.getDate()), w * 0.91, cy, h * 0.075, '#fff', { weight: 600 });
-}
-
-function drawLines(now) {
-  const w = canvas.width, h = canvas.height;
-  const weight = Math.min(h * 0.27, w * 0.12), pad = weight / 2 + h * 0.04;
-  const gap = weight + w * 0.012;
-  const shares = [0, 1, 2, 3].map(i => 1 + 0.22 * Math.sin(now / 3800 + i * 1.9));
-  const room = w - 2 * pad - 3 * gap, sum = shares.reduce((a, b) => a + b);
-  let x = pad;
-  [...(two(+hours(now)) + two(now.getMinutes()))].forEach((d, i) => {
-    const width = room * shares[i] / sum;
-    const path = new Path2D();
-    path.addPath(STROKES[d], new DOMMatrix([width / 100, 0, 0, (h - 2 * pad) / 160, x, pad]));
-    ctx.lineCap = ctx.lineJoin = 'round';
-    for (let k = 0; k < 7; k++) {
-      ctx.lineWidth = weight * (1 - k * 0.145);
-      ctx.strokeStyle = k % 2 ? '#000' : rgb(i < 2 ? themed(k / 9) : mix(themed(k / 9), WHITE, 0.6));
-      ctx.stroke(path);
-    }
-    x += width + gap;
-  });
-}
-
-const zones = {};
-
-function zoned(now, zone) {
-  if (!zone) return now;
-  const minute = Math.floor(now / MINUTE);
-  if (zones[zone]?.minute !== minute) {
-    const shift = new Date(now.toLocaleString('en-US', { timeZone: zone })) - Math.floor(now / 1000) * 1000;
-    zones[zone] = { minute, shift };
-  }
-  return new Date(+now + zones[zone].shift);
-}
-
-function drawWorld(now) {
-  const w = canvas.width, h = canvas.height, r = Math.min(h * 0.24, w * 0.108), cy = h * 0.4;
-  const places = [[settings.city || 'Here'], ['London', 'Europe/London'], ['New York', 'America/New_York'], ['Tokyo', 'Asia/Tokyo']];
-  places.forEach(([name, zone], i) => {
-    const t = zoned(now, zone), cx = w * (0.14 + i * 0.24);
-    const day = t.getHours() >= 6 && t.getHours() < 18;
-    const ink = day ? '#15171c' : '#fff';
-    inkOn(day ? '#f1eee6' : '#20232b', cx, cy, r);
-    for (let k = 0; k < 12; k++) hand(cx, cy, k / 12, r * (k % 3 ? 0.87 : 0.8), r * 0.91, r * (k % 3 ? 0.018 : 0.035), ink);
-    const [hour, min, sec] = turns(t);
-    hand(cx, cy, hour, 0, r * 0.5, r * 0.07, ink);
-    hand(cx, cy, min, 0, r * 0.76, r * 0.045, ink);
-    hand(cx, cy, sec, -r * 0.12, r * 0.82, r * 0.018, '#ff8a3d');
-    inkOn('#ff8a3d', cx, cy, r * 0.045);
-    caption(name, cx, h * 0.755, h * 0.062, '#fff', { weight: 600 });
-    const shift = Math.round((t - now) / (15 * MINUTE)) / 4;
-    const days = daysUntil(t, now);
-    const when = days ? (days > 0 ? 'Tomorrow' : 'Yesterday') : 'Today';
-    caption(i ? `${time(t)}  ·  ${shift > 0 ? '+' : shift < 0 ? '−' : ''}${Math.abs(shift)}h` : time(t), cx, h * 0.835, h * 0.05, '#a9afbb');
-    caption(when, cx, h * 0.905, h * 0.042, '#7d8494');
-  });
-}
-
 const ROMAN = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
 
 function drawClassic(now) {
@@ -239,29 +148,6 @@ function drawMoon(now) {
   caption(`${Math.round((1 - Math.cos(phase * 2 * Math.PI)) * 50)}% lit   ·   ${full ? `Full in ${full} day${full > 1 ? 's' : ''}` : 'Full today'}`, x, h * 0.755, h * 0.05, '#a9afbb');
 }
 
-function drawBloom(now) {
-  const w = canvas.width, h = canvas.height;
-  const breath = (1 - Math.cos(now / 4000 * Math.PI)) / 2;
-  const r = h * (0.13 + breath * 0.1), reach = h * (0.03 + breath * 0.2);
-  ctx.save();
-  ctx.globalCompositeOperation = 'screen';
-  for (let i = 0; i < 8; i++) {
-    const a = i * Math.PI / 4 + now / 9000 + breath * 0.9;
-    const x = w / 2 + Math.cos(a) * reach, y = h / 2 + Math.sin(a) * reach;
-    const c = mix(THEMES[settings.theme][0], i % 2 ? [40, 220, 190] : THEMES[settings.theme][1], 0.6);
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, rgb(c, 0.2));
-    g.addColorStop(0.92, rgb(c, 0.5));
-    g.addColorStop(1, rgb(c, 0));
-    inkOn(g, x, y, r);
-  }
-  ctx.restore();
-  const s = time(now), [hh, mm] = s.split(':');
-  const size = Math.min(h * 0.31, w * 0.135);
-  vectorTime(hh, w * 0.15, h / 2, size, h * 0.03, '#fff');
-  vectorTime(mm, w * 0.85, h / 2, size, h * 0.03, '#fff');
-}
-
 let battery;
 navigator.getBattery?.().then(b => { battery = b; });
 
@@ -293,27 +179,4 @@ function drawDashboard(now) {
   } else gauge(...spots[2], r, 0, [70, 200, 255], '–', 'No city');
   if (battery) gauge(...spots[3], r, battery.level, battery.level > 0.2 ? [90, 220, 130] : LIVE, `${Math.round(battery.level * 100)}%`, battery.charging ? 'Charging' : 'Battery');
   else gauge(...spots[3], r, now.getMinutes() / 60, [90, 220, 130], two(now.getMinutes()), 'Minutes');
-}
-
-const UNITS = ['twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
-const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty'];
-
-function minuteWords(m) {
-  if (!m) return 'o’clock';
-  if (m < 10) return `oh ${UNITS[m]}`;
-  return m < 20 ? UNITS[m] : TENS[Math.floor(m / 10)] + (m % 10 ? `-${UNITS[m % 10]}` : '');
-}
-
-function drawWords(now) {
-  const w = canvas.width, h = canvas.height, hour = now.getHours(), x = w * 0.07;
-  const line = (s, y, weight, style) => {
-    let size = h * 0.35;
-    ctx.font = `${weight} ${size}px system-ui, sans-serif`;
-    size *= Math.min(1, w * 0.86 / ctx.measureText(s).width);
-    caption(s, x, y, size, style, { align: 'left', weight });
-  };
-  line(UNITS[hour % 12], h * 0.27, 800, rgb(themed(0)));
-  line(minuteWords(now.getMinutes()), h * 0.6, 300, '#fff');
-  const part = hour < 5 || hour >= 21 ? 'at night' : hour < 12 ? 'in the morning' : hour < 17 ? 'in the afternoon' : 'in the evening';
-  caption(`${part}   ·   ${withWeather(longDate(now))}`, x, h * 0.87, h * 0.055, '#a9afbb', { align: 'left' });
 }
