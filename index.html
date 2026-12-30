@@ -7,10 +7,13 @@
 <title>Desk display</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <canvas id="screen"></canvas>
+<video id="eye" muted playsinline></video>
 <nav id="bar" hidden>
   <button id="prev" aria-label="Previous screen">‹</button>
   <button id="auto"></button>
@@ -24,36 +27,76 @@
     <p>Tap a name to show it. Tick the ones to include when swiping or rotating.</p>
     <button id="closePicker">Close</button>
   </header>
-  <div id="scenes"></div>
+  <div id="scenes" class="grid"></div>
 </dialog>
 <dialog id="panel">
   <form method="dialog">
     <label>City for weather <input id="city" placeholder="e.g. Pune" autocomplete="off"></label>
     <p id="cityStatus" role="status"></p>
-    <label>Clock colour
+    <label>Buddy colour
       <select id="theme">
-        <option value="blue">Chelsea blue</option>
-        <option value="amber">Amber</option>
-        <option value="green">Green</option>
-        <option value="red">Red</option>
-        <option value="white">White</option>
+        <option value="blue">Blue</option>
+        <option value="amber">Yellow</option>
+        <option value="green">Mint</option>
+        <option value="red">Coral</option>
+        <option value="white">Cream</option>
       </select>
     </label>
+    <label>See me (camera) <input id="cam" type="checkbox"></label>
+    <label>Hear me (microphone) <input id="mic" type="checkbox"></label>
+    <p id="senseStatus" role="status"></p>
+    <label>Water reminder
+      <select id="water">
+        <option value="0">Off</option>
+        <option value="60">Every hour</option>
+        <option value="90">Every 1.5 hours</option>
+        <option value="120">Every 2 hours</option>
+        <option value="180">Every 3 hours</option>
+      </select>
+    </label>
+    <label>Stretch reminder
+      <select id="stretch">
+        <option value="0">Off</option>
+        <option value="30">After 30 min sitting</option>
+        <option value="50">After 50 min sitting</option>
+        <option value="90">After 90 min sitting</option>
+      </select>
+    </label>
+    <label>Remind me from <select id="from"></select></label>
+    <label>Until <select id="to"></select></label>
+    <label>Reminder sound <input id="sound" type="checkbox"></label>
     <label>24-hour clock <input id="h24" type="checkbox"></label>
     <label>Brightness <input id="bright" type="range" min="20" max="100"></label>
     <label>Dim from 11 pm to 7 am <input id="night" type="checkbox"></label>
     <button id="save">Save</button>
   </form>
 </dialog>
-<script src="matrix.js?v=8"></script>
-<script src="data.js?v=8"></script>
-<script src="scenes.js?v=8"></script>
-<script src="clocks.js?v=8"></script>
-<script src="faces.js?v=8"></script>
-<script src="craft.js?v=8"></script>
-<script src="watches.js?v=8"></script>
-<script src="wonders.js?v=8"></script>
-<script src="art.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<dialog id="hello">
+  <h2>Hi, I’m your desk buddy</h2>
+  <p>Let me use the camera and microphone so I can notice you and react to sound. Nothing I see or hear is saved or leaves this phone.</p>
+  <div class="row">
+    <button id="helloYes">Allow</button>
+    <button id="helloNo">Not now</button>
+  </div>
+</dialog>
+<script src="kit.js?v=10"></script>
+<script src="data.js?v=10"></script>
+<script src="senses.js?v=10"></script>
+<script src="care.js?v=10"></script>
+<script src="buddy.js?v=10"></script>
+<script src="talk.js?v=10"></script>
+<script src="icons.js?v=10"></script>
+<script src="home.js?v=10"></script>
+<script src="face.js?v=10"></script>
+<script src="float.js?v=10"></script>
+<script src="match.js?v=10"></script>
+<script src="ollie.js?v=10"></script>
+<script src="sky.js?v=10"></script>
+<script src="flip.js?v=10"></script>
+<script src="reef.js?v=10"></script>
+<script src="fire.js?v=10"></script>
+<script src="drive.js?v=10"></script>
+<script src="app.js?v=10"></script>
+<script src="ui.js?v=10"></script>
 </body>
 </html>

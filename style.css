@@ -1,7 +1,7 @@
 * { box-sizing: border-box; }
 html { color-scheme: dark; }
 html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none; }
-body { font: 16px/1.4 system-ui, sans-serif; color: #eee; user-select: none; }
+body { font: 16px/1.4 Outfit, system-ui, sans-serif; color: #eee; user-select: none; }
 canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
 button, input, select { font: inherit; color: inherit; background: #23252b; border: 1px solid #444852; border-radius: 8px; padding: 8px 14px; min-height: 44px; }
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #6ea8ff; }
@@ -13,12 +13,18 @@ label { display: flex; align-items: center; justify-content: space-between; gap:
 input[type=checkbox] { width: 24px; min-height: 24px; accent-color: #4f8cff; }
 input[type=range] { padding: 0; accent-color: #4f8cff; }
 #city { width: 190px; }
-#cityStatus { margin: 0; font-size: 14px; color: #a9afbb; }
+#eye { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+#cityStatus, #senseStatus { margin: 0; font-size: 14px; color: #a9afbb; }
 #save { width: 100%; margin-top: 8px; background: #1f5fd6; border-color: #1f5fd6; }
 #picker { width: min(720px, 94vw); }
 #picker header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 #picker p { margin: 0; font-size: 14px; color: #a9afbb; }
-#picker h2 { margin: 12px 0 6px; font-size: 15px; font-weight: 600; }
+#picker .grid { margin-top: 12px; }
+#hello h2 { margin: 0 0 8px; font: 600 22px Fredoka, system-ui, sans-serif; }
+#hello p { margin: 0 0 16px; }
+.row { display: flex; gap: 8px; }
+.row button { flex: 1; }
+#helloYes { background: #1f5fd6; border-color: #1f5fd6; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
 .grid div { display: flex; align-items: center; gap: 10px; }
 .grid button { flex: 1; text-align: left; }

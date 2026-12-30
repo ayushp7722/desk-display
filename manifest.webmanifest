@@ -1,7 +1,7 @@
 {
   "name": "Desk display",
   "short_name": "Desk",
-  "description": "Full-screen clocks, football scores and pixel art",
+  "description": "A desk buddy with the time, weather, live scores and gentle reminders",
   "id": "./",
   "start_url": "./",
   "scope": "./",
